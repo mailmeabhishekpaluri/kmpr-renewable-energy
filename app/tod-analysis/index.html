@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>KMPR Power LLP | Solar TOD</title>
+  <link rel="stylesheet" href="/tod-analysis/style.css" />
+  <header>
+    <div class="wrap row">
+      <a class="kmpr" href="/" aria-label="KMPR Power LLP home"
+        ><b>KMPR<small>POWER LLP</small></b></a
+      >
+      <nav>
+        <a href="#overview">Overview</a><a href="#monthly">Monthly detail</a
+        ><a href="#method">Methodology</a
+        ><a href="/calculator">Savings calculator</a>
+      </nav>
+      <button id="download">↓　Export Excel</button>
+    </div>
+  </header>
+  <main class="wrap" id="overview">
+    <div class="row">
+      <h1>Solar TOD settlement</h1>
+      <span class="period">Jul 2025 – Jun 2026</span>
+    </div>
+    <p>
+      Time-of-day estimates use monthly slot totals and a uniform daily profile.
+      These are modeled values, not daily readings. Banking rules remain
+      unresolved. Settlement estimates are unverified.
+    </p>
+    <section>
+      <div class="row">
+        <h2>Scenario inputs</h2>
+        <button id="reset">↺　Reset defaults</button>
+      </div>
+      <div id="inputs"></div>
+      <div role="alert" id="error"></div>
+    </section>
+    <div id="results">
+      <div id="metrics"></div>
+      <div class="charts">
+        <section>
+          <div class="row">
+            <h2>Monthly energy balance</h2>
+            <small>GWh</small>
+          </div>
+          <div class="legend">
+            <i></i>RT settled<i></i>Bank surplus<i></i>Consumption
+          </div>
+          <div id="bars"></div>
+          <small id="hover">Select a month to inspect its 96 slots.</small>
+        </section>
+        <section>
+          <div class="row">
+            <h2>Time of day</h2>
+            <select aria-label="TOD metric" id="metric"></select>
+          </div>
+          <div id="donut"></div>
+        </section>
+      </div>
+      <aside id="status"></aside>
+      <section>
+        <h2>Settlement by month <small>kWh · rounded</small></h2>
+        <p class="hint">Scroll tables sideways to see all columns.</p>
+        <div class="scroll" id="summary"></div>
+      </section>
+      <section id="monthly">
+        <div class="row">
+          <h2>Monthly detail</h2>
+          <select aria-label="Month" id="month"></select>
+        </div>
+        <p id="info"></p>
+        <div class="scroll" id="band"></div>
+        <div class="row sub">
+          <h2>15-minute profile</h2>
+          <select id="filter" aria-label="Filter slots"></select>
+        </div>
+        <p>
+          Each point sums the same interval across all days of the month. Values
+          in kWh.
+        </p>
+        <div id="profile"></div>
+        <div class="scroll slots" id="slots"></div>
+      </section>
+    </div>
+    <section id="method">
+      <h2>Methodology & limitations</h2>
+      <p>
+        Source · DRAFT Google Sheets export, Solar monthly tabs, J5:J100 (80 MW
+        reference, kWh).
+      </p>
+      <ol></ol>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap row">
+      <b>KMPR Power LLP</b><span>Solar TOD analysis · Jul 2025 – Jun 2026</span>
+    </div>
+  </footer>
+  <script type="module" src="/tod-analysis/ui.js"></script>
+</html>

@@ -41,6 +41,11 @@ export default function Footer() {
               Quick Links
             </h4>
             <ul className="space-y-2.5">
+              <li>
+                <Link href="/tod-analysis" prefetch={false} className="text-sm text-white/65 hover:text-white transition-colors">
+                  Solar TOD analysis
+                </Link>
+              </li>
               {QUICK_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
