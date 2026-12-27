@@ -62,6 +62,9 @@ export default function CalculatorPage() {
               Upload your last electricity bill. Our AI reads your tariff, load, and usage —
               then models exactly how much you save with KMPR.
             </p>
+            <Link href="/tod-analysis" prefetch={false} className="inline-block mt-5 text-sm font-semibold text-kmpr-teal hover:underline">
+              Explore Solar TOD analysis →
+            </Link>
           </FadeIn>
         </div>
       </section>
